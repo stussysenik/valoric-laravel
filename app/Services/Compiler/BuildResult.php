@@ -22,4 +22,14 @@ final readonly class BuildResult
             stats: $data['stats'] ?? [],
         );
     }
+
+    public function toArray(): array
+    {
+        return [
+            'code' => $this->code,
+            'format' => $this->format,
+            'filename' => $this->filename,
+            'stats' => $this->stats,
+        ];
+    }
 }

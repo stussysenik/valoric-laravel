@@ -7,7 +7,6 @@ namespace App\Services\Compiler\Pipelines;
 use App\Contracts\PipelineContract;
 use App\Models\Source;
 use App\Services\Compiler\BuildResult;
-use Illuminate\Support\Collection;
 
 final class SqlToMigrationPipeline implements PipelineContract
 {
@@ -37,7 +36,7 @@ final class SqlToMigrationPipeline implements PipelineContract
         return BuildResult::create([
             'code' => $code,
             'format' => 'php',
-            'filename' => $fileCount === 1 ? array_key_first($code) : $fileCount . '_tables',
+            'filename' => $fileCount === 1 ? array_key_first($code) : $fileCount.'_tables',
             'stats' => [
                 'files' => $fileCount,
                 'tables' => count($tables),
@@ -116,8 +115,10 @@ final class SqlToMigrationPipeline implements PipelineContract
             if ($val === 'CURRENT_TIMESTAMP') {
                 return 'now';
             }
+
             return $match[1];
         }
+
         return null;
     }
 
@@ -149,32 +150,50 @@ final class SqlToMigrationPipeline implements PipelineContract
         };
     }
 
+    private function renderDefault(string $default): string
+    {
+        if ($default === 'now') {
+            return 'now()';
+        }
+
+        // Emit booleans and numbers as PHP literals, not quoted strings.
+        if (in_array(strtolower($default), ['true', 'false'], true)) {
+            return strtolower($default);
+        }
+
+        if (is_numeric($default)) {
+            return $default;
+        }
+
+        return "'{$default}'";
+    }
+
     private function generateMigration(array $table): string
     {
         $tableName = $table['name'];
-        $className = 'Create' . str_replace(' ', '', ucwords(str_replace('_', ' ', $tableName))) . 'Table';
+        $className = 'Create'.str_replace(' ', '', ucwords(str_replace('_', ' ', $tableName))).'Table';
         $columns = [];
 
         foreach ($table['columns'] as $col) {
             $method = $this->mapType($col['type'], $col['size']);
             $line = "\$table->{$method}('{$col['name']}')";
 
-            if ($method === 'string' && $col['size']) {
+            // 255 is Laravel's default string length — omit it for cleaner output.
+            if ($method === 'string' && $col['size'] && $col['size'] !== '255') {
                 $line = "\$table->{$method}('{$col['name']}', {$col['size']})";
             }
             if ($method === 'decimal' && $col['size']) {
                 $parts = explode(',', $col['size']);
-                $line = "\$table->{$method}('{$col['name']}', " . trim($parts[0]) . ', ' . trim($parts[1]) . ')';
+                $line = "\$table->{$method}('{$col['name']}', ".trim($parts[0]).', '.trim($parts[1]).')';
             }
             if ($col['nullable']) {
                 $line .= '->nullable()';
             }
             if ($col['default'] !== null) {
-                $default = $col['default'] === 'now' ? 'now()' : "'{$col['default']}'";
-                $line .= "->default({$default})";
+                $line .= "->default({$this->renderDefault($col['default'])})";
             }
 
-            $columns[] = '            ' . $line . ';';
+            $columns[] = '            '.$line.';';
         }
 
         $columnsStr = implode("\n", $columns);
@@ -209,6 +228,7 @@ PHP;
     {
         $timestamp = now()->format('Y_m_d_His');
         $snake = strtolower(preg_replace('/(?<!^)[A-Z]/', '_$0', $tableName));
+
         return "{$timestamp}_create_{$snake}_table.php";
     }
 }

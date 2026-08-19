@@ -16,7 +16,7 @@ test('compiles SQL DDL to Laravel migration', function () {
     $filename = array_key_first($result->code);
     expect($filename)->toMatch('/create_posts_table\.php$/');
     expect($result->code[$filename])->toContain('Schema::create');
-    expect($result->code[$filename])->toContain("string('title', 255)");
+    expect($result->code[$filename])->toContain("string('title')");
     expect($result->code[$filename])->toContain("text('body')");
 });
 
