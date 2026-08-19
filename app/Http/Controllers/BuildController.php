@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Build;
 use App\Models\Project;
+use App\Services\ActivityLogger;
 use App\Services\Compiler\Compiler;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,9 +15,7 @@ use Inertia\Response;
 
 final class BuildController extends Controller
 {
-    public function __construct(private readonly Compiler $compiler)
-    {
-    }
+    public function __construct(private readonly Compiler $compiler) {}
 
     public function store(Request $request, Project $project): RedirectResponse
     {
@@ -33,6 +32,12 @@ final class BuildController extends Controller
             'format' => $result->format,
             'filename' => $result->filename,
             'stats' => $result->stats,
+        ]);
+
+        ActivityLogger::log('build.created', "Compiled {$source->name} → {$result->filename}", $build, [
+            'source_type' => $source->type->value,
+            'filename' => $result->filename,
+            'files' => $result->stats['files'] ?? 1,
         ]);
 
         return redirect()->route('builds.show', [$project, $build])

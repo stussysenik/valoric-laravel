@@ -11,6 +11,7 @@ import {
   Code2,
   ChevronRight,
   FileCode,
+  Upload,
 } from 'lucide-react'
 import AppLayout from '@/Layouts/AppLayout'
 import { PageProps } from '@/Types'
@@ -39,6 +40,8 @@ export default function Editor({ projectId }: EditorProps) {
   const abortControllerRef = useRef<AbortController | null>(null)
   const outputRef = useRef<HTMLTextAreaElement>(null)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const [dragOver, setDragOver] = useState(false)
+  const [droppedFile, setDroppedFile] = useState<string | null>(null)
 
   // Auto-scroll output as tokens stream in
   useEffect(() => {
@@ -178,6 +181,42 @@ export default function Editor({ projectId }: EditorProps) {
     setPrompt(example)
   }, [])
 
+  const detectSourceType = (filename: string): string | null => {
+    const ext = filename.split('.').pop()?.toLowerCase()
+    if (ext === 'sql') return 'SQL DDL'
+    if (ext === 'prisma') return 'Prisma'
+    if (ext === 'json') return 'JSON Schema'
+    if (ext === 'yaml' || ext === 'yml') return 'OpenAPI'
+    return null
+  }
+
+  const handleFile = useCallback((file: File) => {
+    const reader = new FileReader()
+    reader.onload = (e) => {
+      const content = e.target?.result as string
+      setPrompt(content)
+      setDroppedFile(file.name)
+    }
+    reader.readAsText(file)
+  }, [])
+
+  const handleDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault()
+    setDragOver(false)
+    const file = e.dataTransfer.files[0]
+    if (file) handleFile(file)
+  }, [handleFile])
+
+  const handleDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault()
+    setDragOver(true)
+  }, [])
+
+  const handleDragLeave = useCallback((e: React.DragEvent) => {
+    e.preventDefault()
+    setDragOver(false)
+  }, [])
+
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
       handleGenerate()
@@ -209,13 +248,33 @@ export default function Editor({ projectId }: EditorProps) {
                 <span className="text-sm font-medium text-text">Prompt</span>
               </div>
             </div>
-            <textarea
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="Describe what you want to generate... e.g. 'Create a Laravel migration for a blog posts table with title, slug, content, and published_at'"
-              className="w-full min-h-[200px] flex-1 p-4 rounded-lg border border-border bg-surface text-text text-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all placeholder:text-text-subtle"
-            />
+            <div
+              className={`relative flex-1 ${dragOver ? 'ring-2 ring-accent ring-offset-2 rounded-lg' : ''}`}
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+            >
+              <textarea
+                value={prompt}
+                onChange={(e) => { setPrompt(e.target.value); setDroppedFile(null) }}
+                onKeyDown={handleKeyDown}
+                placeholder="Describe what you want to generate... or drag & drop a .sql, .prisma, .json file here"
+                className="w-full min-h-[200px] flex-1 p-4 rounded-lg border border-border bg-surface text-text text-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all placeholder:text-text-subtle"
+              />
+              {dragOver && (
+                <div className="absolute inset-0 rounded-lg bg-accent-subtle/80 border-2 border-dashed border-accent flex flex-col items-center justify-center pointer-events-none">
+                  <Upload className="w-8 h-8 text-accent mb-2" />
+                  <span className="text-sm font-medium text-accent">Drop to load file</span>
+                </div>
+              )}
+            </div>
+            {droppedFile && (
+              <div className="mt-2 flex items-center gap-2 text-xs text-text-muted">
+                <FileCode className="w-3.5 h-3.5 text-accent" />
+                <span>Loaded <strong className="text-text">{droppedFile}</strong>{detectSourceType(droppedFile) && ` · ${detectSourceType(droppedFile)}`}</span>
+                <button onClick={() => { setDroppedFile(null); setPrompt('') }} className="text-text-subtle hover:text-error">✕</button>
+              </div>
+            )}
             {/* Example prompts */}
             <div className="mt-3 space-y-1.5">
               {EXAMPLE_PROMPTS.map((example) => (
