@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreProjectRequest;
 use App\Models\Project;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -29,7 +30,7 @@ final class ProjectController extends Controller
         return Inertia::render('Projects/Create');
     }
 
-    public function store(StoreProjectRequest $request): \Illuminate\Http\RedirectResponse
+    public function store(StoreProjectRequest $request): RedirectResponse
     {
         $project = Project::create([
             'user_id' => $request->user()->id,
@@ -62,7 +63,7 @@ final class ProjectController extends Controller
         ]);
     }
 
-    public function update(StoreProjectRequest $request, Project $project): \Illuminate\Http\RedirectResponse
+    public function update(StoreProjectRequest $request, Project $project): RedirectResponse
     {
         $this->authorize('update', $project);
 
@@ -75,7 +76,7 @@ final class ProjectController extends Controller
             ->with('status', 'Project updated.');
     }
 
-    public function destroy(Request $request, Project $project): \Illuminate\Http\RedirectResponse
+    public function destroy(Request $request, Project $project): RedirectResponse
     {
         $this->authorize('update', $project);
 

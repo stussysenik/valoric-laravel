@@ -81,8 +81,8 @@ export default function Show({ project, build }: BuildShowProps) {
         )}
 
         {/* Code View */}
-        <div className="rounded-lg border border-border overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-2 bg-surface border-b border-border">
+        <div className="rounded-lg border border-border overflow-hidden shadow-sm">
+          <div className="flex items-center justify-between px-4 py-2 bg-bg-subtle border-b border-border">
             <div className="flex items-center gap-2">
               <FileCode className="w-4 h-4 text-accent" />
               <span className="text-sm font-mono text-text">{activeFile}</span>
@@ -113,11 +113,11 @@ export default function Show({ project, build }: BuildShowProps) {
               </button>
             </div>
           </div>
-          <div className="overflow-x-auto max-h-[600px] overflow-y-auto">
-            <pre className="p-4 text-sm font-mono text-text-muted leading-relaxed">
+          <div className="overflow-x-auto max-h-[600px] overflow-y-auto bg-surface">
+            <pre className="p-4 text-sm font-mono text-text leading-relaxed">
               <code>
                 {activeContent.split('\n').map((line, i) => (
-                  <div key={i} className="flex hover:bg-surface-hover/50">
+                  <div key={i} className="flex hover:bg-bg-subtle">
                     <span className="inline-block w-8 text-right mr-4 text-text-subtle select-none flex-shrink-0">
                       {i + 1}
                     </span>
@@ -129,7 +129,7 @@ export default function Show({ project, build }: BuildShowProps) {
           </div>
         </div>
 
-        {/* Multi-file list (if collapsed) */}
+        {/* Multi-file list */}
         {files.length > 1 && (
           <div className="mt-4 space-y-2">
             <h2 className="text-sm font-medium text-text-muted">All Files ({files.length})</h2>
@@ -138,7 +138,7 @@ export default function Show({ project, build }: BuildShowProps) {
                 <button
                   key={filename}
                   onClick={() => setActiveFile(filename)}
-                  className={`flex items-center justify-between p-3 rounded-md border transition-colors text-left ${
+                  className={`flex items-center justify-between p-3 rounded-lg border transition-colors text-left ${
                     activeFile === filename
                       ? 'border-accent bg-accent-subtle'
                       : 'border-border bg-surface hover:bg-surface-hover'

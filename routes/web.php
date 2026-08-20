@@ -1,18 +1,36 @@
 <?php
 
+use App\Http\Controllers\Auth\DemoLoginController;
+use App\Http\Controllers\Auth\GitHubController;
+use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\BuildController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\GenerationController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MarketplaceController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SourceController;
+use App\Models\Project;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
-Route::get('/', fn () => redirect()->route('dashboard'));
+/*
+|--------------------------------------------------------------------------
+| Public Routes
+|--------------------------------------------------------------------------
+*/
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/editor', fn () => Inertia::render('Editor/Index'))->name('editor');
+Route::get('/marketplace', [MarketplaceController::class, 'index'])->name('marketplace.index');
 
+/*
+|--------------------------------------------------------------------------
+| Authenticated Routes
+|--------------------------------------------------------------------------
+*/
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/editor', fn () => \Inertia\Inertia::render('Editor/Index'))->name('editor');
-    Route::get('/editor/{project}', fn (Project $project) => \Inertia\Inertia::render('Editor/Index', ['projectId' => $project->id]))->name('editor.project');
+    Route::get('/settings', fn () => Inertia::render('Settings/Index'))->name('settings');
+    Route::get('/editor/{project}', fn (Project $project) => Inertia::render('Editor/Index', ['project' => $project->id]))->name('editor.project');
 
     Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('/projects/create', [ProjectController::class, 'create'])->name('projects.create');
@@ -30,8 +48,14 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/projects/{project}/builds/{build}', [BuildController::class, 'show'])->name('builds.show');
 });
 
-Route::get('/auth/github/redirect', [App\Http\Controllers\Auth\GitHubController::class, 'redirect'])->name('auth.github');
-Route::get('/auth/github/callback', [App\Http\Controllers\Auth\GitHubController::class, 'callback']);
-Route::post('/logout', App\Http\Controllers\Auth\LogoutController::class)->name('logout');
+/*
+|--------------------------------------------------------------------------
+| Auth Routes
+|--------------------------------------------------------------------------
+*/
+Route::get('/auth/github/redirect', [GitHubController::class, 'redirect'])->name('auth.github');
+Route::get('/auth/github/callback', [GitHubController::class, 'callback']);
+Route::post('/logout', LogoutController::class)->name('logout');
 
 Route::get('/login', fn () => redirect()->route('auth.github'))->name('login');
+Route::get('/demo/login', [DemoLoginController::class, '__invoke'])->name('demo.login');

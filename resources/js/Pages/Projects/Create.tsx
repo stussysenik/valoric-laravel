@@ -1,9 +1,8 @@
 import { Head, Link, useForm } from '@inertiajs/react'
 import { ArrowLeft } from 'lucide-react'
 import AppLayout from '@/Layouts/AppLayout'
-import { PageProps } from '@/Types'
 
-export default function Create({ auth }: PageProps) {
+export default function Create() {
   const { data, setData, post, processing, errors } = useForm({
     name: '',
     description: '',
@@ -38,10 +37,10 @@ export default function Create({ auth }: PageProps) {
               type="text"
               value={data.name}
               onChange={(e) => setData('name', e.target.value)}
-              className="w-full px-3 py-2 rounded-md border border-border bg-surface text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent"
+              className="w-full px-3 py-2.5 rounded-lg border border-border bg-surface text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
               placeholder="My Laravel App"
             />
-            {errors.name && <p className="mt-1 text-xs text-error">{errors.name}</p>}
+            {errors.name && <p className="mt-1.5 text-xs text-error">{errors.name}</p>}
           </div>
 
           <div>
@@ -53,16 +52,16 @@ export default function Create({ auth }: PageProps) {
               value={data.description}
               onChange={(e) => setData('description', e.target.value)}
               rows={3}
-              className="w-full px-3 py-2 rounded-md border border-border bg-surface text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent resize-none"
+              className="w-full px-3 py-2.5 rounded-lg border border-border bg-surface text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent resize-none"
               placeholder="Optional description..."
             />
-            {errors.description && <p className="mt-1 text-xs text-error">{errors.description}</p>}
+            {errors.description && <p className="mt-1.5 text-xs text-error">{errors.description}</p>}
           </div>
 
           <button
             type="submit"
             disabled={processing}
-            className="px-4 py-2 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent-hover disabled:opacity-50 transition-colors"
+            className="px-5 py-2.5 rounded-lg bg-accent text-white text-sm font-medium hover:bg-accent-hover disabled:opacity-50 transition-colors shadow-sm"
           >
             Create Project
           </button>

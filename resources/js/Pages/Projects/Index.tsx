@@ -18,7 +18,7 @@ export default function Index({ projects }: ProjectsIndexProps) {
           <h1 className="text-xl font-semibold text-text">Projects</h1>
           <Link
             href={route('projects.create')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent-hover transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-white text-sm font-medium hover:bg-accent-hover transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" />
             New Project

@@ -18,6 +18,17 @@ final class Compiler
         $this->pipelines[$pipeline::name()] = $pipeline;
     }
 
+    public function hasPipelineFor(string $sourceType): bool
+    {
+        try {
+            $this->resolvePipelineName($sourceType);
+
+            return true;
+        } catch (InvalidArgumentException) {
+            return false;
+        }
+    }
+
     public function compile(Source $source, ?string $pipelineName = null): BuildResult
     {
         $name = $pipelineName ?? $this->resolvePipelineName($source->type->value);
@@ -33,6 +44,8 @@ final class Compiler
     {
         return match ($sourceType) {
             'sql-ddl' => 'sql-to-migration',
+            'prisma' => 'prisma-to-laravel',
+            'json-schema' => 'json-schema-to-laravel',
             default => throw new InvalidArgumentException("No pipeline for source type [{$sourceType}]."),
         };
     }

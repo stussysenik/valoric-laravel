@@ -47,19 +47,19 @@ export default function Show({ project }: ProjectShowProps) {
           <div className="flex items-center gap-2">
             <Link
               href={route('projects.edit', project)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface border border-border text-xs font-medium text-text-muted hover:text-text hover:bg-surface-hover transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-text-muted hover:text-text hover:bg-surface-hover transition-colors shadow-sm"
             >
               <Settings className="w-3.5 h-3.5" />
               Edit
             </Link>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-surface border border-border text-xs font-medium text-text-muted capitalize">
+            <span className="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-surface border border-border text-xs font-medium text-text-muted capitalize shadow-sm">
               {project.status}
             </span>
           </div>
         </div>
 
         {/* Add Source */}
-        <div className="p-4 rounded-lg border border-border bg-surface mb-6">
+        <div className="p-4 rounded-lg border border-border bg-surface mb-6 shadow-sm">
           <h2 className="text-sm font-medium text-text mb-3">Add Source</h2>
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
@@ -68,12 +68,12 @@ export default function Show({ project }: ProjectShowProps) {
                 value={data.name}
                 onChange={(e) => setData('name', e.target.value)}
                 placeholder="Source name"
-                className="px-3 py-2 rounded-md border border-border bg-bg text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent text-sm"
+                className="px-3 py-2 rounded-lg border border-border bg-bg text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent text-sm"
               />
               <select
                 value={data.type}
                 onChange={(e) => setData('type', e.target.value)}
-                className="px-3 py-2 rounded-md border border-border bg-bg text-text focus:outline-none focus:ring-2 focus:ring-accent text-sm"
+                className="px-3 py-2 rounded-lg border border-border bg-bg text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent text-sm"
               >
                 <option value="sql-ddl">SQL DDL</option>
                 <option value="prisma">Prisma</option>
@@ -86,13 +86,13 @@ export default function Show({ project }: ProjectShowProps) {
               onChange={(e) => setData('content', e.target.value)}
               placeholder="Paste your SQL DDL here..."
               rows={6}
-              className="w-full px-3 py-2 rounded-md border border-border bg-bg text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent font-mono text-sm resize-none"
+              className="w-full px-3 py-2 rounded-lg border border-border bg-bg text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent font-mono text-sm resize-none"
             />
             {errors.content && <p className="text-xs text-error">{errors.content}</p>}
             <button
               type="submit"
               disabled={processing}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent-hover disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-white text-sm font-medium hover:bg-accent-hover disabled:opacity-50 transition-colors shadow-sm"
             >
               <Plus className="w-4 h-4" />
               Add Source
@@ -109,7 +109,7 @@ export default function Show({ project }: ProjectShowProps) {
                 <Link
                   key={source.id}
                   href={route('sources.show', [project, source])}
-                  className="flex items-center gap-3 p-3 rounded-md border border-border bg-surface hover:bg-surface-hover transition-colors group"
+                  className="flex items-center gap-3 p-3 rounded-lg border border-border bg-surface hover:bg-surface-hover transition-colors group shadow-sm"
                 >
                   <Database className="w-4 h-4 text-text-muted group-hover:text-accent transition-colors" />
                   <div className="flex-1 min-w-0">
@@ -133,9 +133,9 @@ export default function Show({ project }: ProjectShowProps) {
                 <Link
                   key={build.id}
                   href={route('builds.show', [project, build])}
-                  className="flex items-center gap-3 p-3 rounded-md border border-border bg-surface hover:bg-surface-hover transition-colors group"
+                  className="flex items-center gap-3 p-3 rounded-lg border border-border bg-surface hover:bg-surface-hover transition-colors group shadow-sm"
                 >
-                  <div className="w-8 h-8 rounded-md bg-accent-subtle flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-accent-subtle flex items-center justify-center">
                     <FileCode className="w-4 h-4 text-accent" />
                   </div>
                   <div className="flex-1 min-w-0">

@@ -38,7 +38,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Edit `.env.local` (gitignored) and add your Cerebras key:
+Edit `.env` (gitignored) and add your Cerebras key:
 
 ```env
 CEREBRAS_API_KEY=your-key-here

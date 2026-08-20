@@ -17,7 +17,7 @@ return new class extends Migration
             $table->jsonb('code');
             $table->string('format');
             $table->string('filename');
-            $table->jsonb('stats');
+            $table->jsonb('stats')->nullable();
             $table->timestamp('created_at');
         });
     }

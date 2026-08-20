@@ -50,9 +50,9 @@ export default function Edit({ project }: ProjectEditProps) {
               type="text"
               value={data.name}
               onChange={(e) => setData('name', e.target.value)}
-              className="w-full px-3 py-2 rounded-md border border-border bg-surface text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent"
+              className="w-full px-3 py-2.5 rounded-lg border border-border bg-surface text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
             />
-            {errors.name && <p className="mt-1 text-xs text-error">{errors.name}</p>}
+            {errors.name && <p className="mt-1.5 text-xs text-error">{errors.name}</p>}
           </div>
 
           <div>
@@ -64,18 +64,18 @@ export default function Edit({ project }: ProjectEditProps) {
               value={data.description}
               onChange={(e) => setData('description', e.target.value)}
               rows={3}
-              className="w-full px-3 py-2 rounded-md border border-border bg-surface text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent resize-none"
+              className="w-full px-3 py-2.5 rounded-lg border border-border bg-surface text-text placeholder:text-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent resize-none"
               placeholder="Optional description..."
             />
-            {errors.description && <p className="mt-1 text-xs text-error">{errors.description}</p>}
+            {errors.description && <p className="mt-1.5 text-xs text-error">{errors.description}</p>}
           </div>
 
-          <div className="flex items-center justify-between pt-4">
+          <div className="flex items-center justify-between pt-4 border-t border-border">
             <button
               type="button"
               onClick={handleDelete}
               disabled={deleting}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-error/30 text-error text-sm hover:bg-error/10 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-error/20 text-error text-sm hover:bg-error-subtle disabled:opacity-50 transition-colors"
             >
               <Trash2 className="w-4 h-4" />
               Delete Project
@@ -83,7 +83,7 @@ export default function Edit({ project }: ProjectEditProps) {
             <button
               type="submit"
               disabled={processing}
-              className="px-4 py-2 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent-hover disabled:opacity-50 transition-colors"
+              className="px-5 py-2.5 rounded-lg bg-accent text-white text-sm font-medium hover:bg-accent-hover disabled:opacity-50 transition-colors shadow-sm"
             >
               Save Changes
             </button>

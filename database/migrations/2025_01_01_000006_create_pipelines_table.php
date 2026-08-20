@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable();
             $table->string('category');
-            $table->jsonb('graph');
+            $table->jsonb('graph')->nullable();
             $table->boolean('free')->default(true);
             $table->integer('price_cents')->default(0);
             $table->string('status')->default('draft');
